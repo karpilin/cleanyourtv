@@ -188,6 +188,20 @@ unit" note; this section covers the launcher side. One session with three restar
   `scan:695:<package>`, installed with `HOME_KEY_SERVICE=1`, opened the chosen apps from the real remote (Apple TV
   and Disney+ here; `ActivityTaskManager` logged both starts).
 
+## Philips 65PUS8204/12: the FAST terms-of-use pop-up cannot be switched off, only answered
+
+Same unit as the section above. The firmware's own screen, not caused by the list or the launcher.
+
+- **Symptom:** a "Streaming FAST channels terms of use" wizard covers the screen a minute or two after every
+  power-on. It is `org.droidtv.nettvregistration/.onetrust.IABActivity`.
+- **It cannot be disabled:** the firmware re-enables the package after a restart, so `pm disable-user` does not
+  last. The pop-up stops only once the wizard is finished; rejecting all cookies is enough.
+- **Finishing it needs two hosts that common DNS block lists (Pi-hole, AdGuard and similar) carry:**
+  `cdn.cookielaw.org` and `geolocation.onetrust.com`. With them blocked, Next ends in "Could not reach the Smart
+  TV Server" and the pop-up keeps returning.
+- **Fix:** allow both hosts, press Try again, finish the wizard. They can be blocked again afterwards: the pop-up
+  stayed away over later restarts. A factory reset brings it back.
+
 ## Philips 65PUS7354/12: notes
 
 Checked on a Philips 65PUS7354/12 (LED, Portugal, on Ethernet), same TP Vision TPM191E board and firmware as the
